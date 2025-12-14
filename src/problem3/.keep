@@ -1,0 +1,24 @@
+1. getPriority 
+It's recreated on every render and blockchain type is any, which has remove the type safety feature in Typescript
+--> Move the function outside of component 
+2. getPriority is called too many times in sortedBalances
+--> precompute priority once
+3. dependencies in useMemo
+prices is included but not used
+4. filter block with balancePriority is wrong
+The variable lhsPriority is not declared, logic inside is wrong
+--> Remove the undeclared variable and update logic 
+5. in sort function of array When priorities are equal, the comparator returns undefined
+--> return 0 for ties or should return rightPriority - leftPriority
+6. sort() mutates array in place
+--> can start by cloning the balances array first
+7. formattedBalances is computed but never used
+--> update the use case or remove redundant code
+8. type mismatch in rows. sortedBalances is a WalletBalance[] type but use it as FormattedWalletBalance
+--> Update the array to FormattedWalletBalance[]
+9. Use index as React key - breaks reconciliation when list order changes
+--> use unique identifiers like blockchain or currency or id.
+10. usdValue does not cover missing value case or error 
+--> should provide default value
+11. unused props or undefined identifiers like children, balance.blockchain, classes, usePrices, useWalletBalances.
+--> remove unused props or define the identifiers
